@@ -82,4 +82,28 @@ public class UserServiceImpl implements UserService {
         return null;
     }
 
+    @Override
+    public UserDTO findByUsername(String username){
+
+        Optional<UserEntity> userEntityOptional = userRepository.findByUsername(username);
+        UserDTO userDTO = new UserDTO();
+
+        if (userEntityOptional.isPresent()){
+            UserEntity userEntity = userEntityOptional.get();
+
+            userDTO.setId(userEntity.getId());
+            userDTO.setFirstName(userEntity.getFirstName());
+            userDTO.setLastName(userEntity.getLastName());
+            userDTO.setEmail(userEntity.getEmail());
+            userDTO.setCountry(userEntity.getCountry());
+            userDTO.setWebsite(userEntity.getWebsite());
+            userDTO.setUsername(userEntity.getUsername());
+            userDTO.setFollowers(userEntity.getFollowers());
+            userDTO.setFollowing(userEntity.getFollowing());
+            return userDTO;
+        }
+        return null;
+
+    }
+
 }

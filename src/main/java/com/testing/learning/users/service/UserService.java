@@ -10,4 +10,6 @@ public interface UserService {
     List<UserDTO> findAll();
 
     UserDTO findById(String id);
+
+    UserDTO findByUsername(String username);
 }

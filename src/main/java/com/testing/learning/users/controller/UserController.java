@@ -40,4 +40,10 @@ public class UserController {
         UserDTO userDTO = userService.findById(id);
         return ResponseEntity.ok(userDTO);
     }
+
+    @GetMapping("/username/{username}")
+    public ResponseEntity<UserDTO> findByUsername(@PathVariable String username){
+        return ResponseEntity.ok(userService.findByUsername(username));
+    }
+
 }
