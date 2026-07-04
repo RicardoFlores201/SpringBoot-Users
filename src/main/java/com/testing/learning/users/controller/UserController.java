@@ -4,10 +4,7 @@ import com.testing.learning.users.dto.UserDTO;
 import com.testing.learning.users.service.UserService;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,16 +24,20 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping //Esta función responderá a peticiones HTTP de tipo GET
-    public ResponseEntity<List<UserDTO>> findAll(){ //El endpoint regresa una respuesta HTTP cuyo body contiene una lista de UserDTO
+    @GetMapping
+    public ResponseEntity<List<UserDTO>> findAll(@RequestParam(required = false) String country) {
+        if (country != null && !country.isBlank()) {
+            List<UserDTO> users = userService.findAllByCountry(country);
+            return ResponseEntity.ok(users);
+        }
+
         List<UserDTO> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
 
+
     @GetMapping("/{id}")
-    public ResponseEntity<UserDTO> findById(
-            @PathVariable(required = true)
-            @Size(min=36, max=36) String id){
+    public ResponseEntity<UserDTO> findById(@PathVariable(required = true) @Size(min=36, max=36) String id){
         UserDTO userDTO = userService.findById(id);
         return ResponseEntity.ok(userDTO);
     }
