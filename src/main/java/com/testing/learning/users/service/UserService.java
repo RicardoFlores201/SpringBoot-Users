@@ -9,7 +9,16 @@ import java.util.List;
 public interface UserService {
 
     List<UserDTO> findAll();
+
+    List<UserDTO> findAll(String country, Integer followers);
+
     List<UserDTO> findAllByCountry(String country);
+
     UserDTO findById(String id);
+
     UserDTO findByUsername(String username);
+
+    List<UserDTO> findAllByFollowers(Integer followers);
+
+    List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country);
 }

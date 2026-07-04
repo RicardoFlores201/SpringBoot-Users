@@ -8,13 +8,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/*Esta clase es un controlador REST y sus funciones devuelven datos en JSON
-    Es una combinación entre @Controller -> Esta clase recibe peticiones web
-    y @Response Body -> Indica que lo que se devuelva va directo al body de la respuesta
- */
 @RestController
 
-//RequestMapping define una ruta base para el controlador -> Cualquier método dentro de la clase va a partir de la ruta
 @RequestMapping("/api/v1/users")
 public class UserController {
 
@@ -25,16 +20,10 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserDTO>> findAll(@RequestParam(required = false) String country) {
-        if (country != null && !country.isBlank()) {
-            List<UserDTO> users = userService.findAllByCountry(country);
-            return ResponseEntity.ok(users);
-        }
-
-        List<UserDTO> users = userService.findAll();
+    public ResponseEntity<List<UserDTO>> findAll(@RequestParam(required = false) String country, @RequestParam(required = false) Integer followers) {
+        List<UserDTO> users = userService.findAll(country, followers);
         return ResponseEntity.ok(users);
     }
-
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDTO> findById(@PathVariable(required = true) @Size(min=36, max=36) String id){

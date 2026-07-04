@@ -18,21 +18,30 @@ public class UserServiceImpl implements UserService {
     private UserRepository userRepository;
 
     @Override
-    public List<UserDTO> findAll(){
+    public List<UserDTO> findAll(String country, Integer followers) {
+        boolean hasCountry = country != null && !country.isBlank();
+        boolean hasFollowers = followers != null;
 
-        List<UserEntity> users = userRepository.findAll();
-        List<UserDTO> response = new ArrayList<>();
-
-        for (UserEntity u : users ){
-            UserDTO dto = toDTO(u);
-            response.add(dto);
+        if (hasCountry && hasFollowers) {
+            return findAllByFollowersAndCountry(followers, country);
         }
-        return response;
+        if (hasCountry) {
+            return findAllByCountry(country);
+        }
+        if (hasFollowers) {
+            return findAllByFollowers(followers);
+        }
+        return findAll();
+    }
+
+    @Override
+    public List<UserDTO> findAll(){
+        List<UserEntity> users = userRepository.findAll();
+        return toDTOList(users);
     }
 
     @Override
     public UserDTO findById(String id){
-
         Optional<UserEntity> userEntityOptional = userRepository.findById(id);
         UserDTO userDTO = new UserDTO();
 
@@ -45,7 +54,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDTO findByUsername(String username){
-
         Optional<UserEntity> userEntityOptional = userRepository.findByUsername(username);
 
         if (userEntityOptional.isPresent()){
@@ -57,12 +65,27 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDTO> findAllByCountry(String country){
-
         List<UserEntity> users = userRepository.findAllByCountryIgnoreCase(country);
+        return toDTOList(users);
+    }
+
+    @Override
+    public List<UserDTO> findAllByFollowers(Integer followers){
+        List<UserEntity> users = userRepository.findByFollowersGreaterThanEqual(followers);
+        return toDTOList(users);
+    }
+
+    @Override
+    public List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country){
+        List<UserEntity> users = userRepository.findByCountryIgnoreCaseAndFollowersGreaterThanEqual(country, followers);
+        return toDTOList(users);
+    }
+
+    private List<UserDTO> toDTOList(List<UserEntity> users) {
         List<UserDTO> response = new ArrayList<>();
 
-        for (UserEntity u : users) {
-            response.add(toDTO(u));
+        for (UserEntity user : users) {
+            response.add(toDTO(user));
         }
         return response;
     }
