@@ -8,4 +8,6 @@ import java.util.List;
 // para que UserServiceImpl defina el cómo se hacen las funciones
 public interface UserService {
     List<UserDTO> findAll();
+
+    UserDTO findById(String id);
 }

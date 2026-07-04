@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;                  //Service -> Mar
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /*Capa de Servicio: Contiene lógica de negocio o la coordinación entre
     repositorios, validaciones y transformaciones.
@@ -53,6 +54,32 @@ public class UserServiceImpl implements UserService {
             response.add(dto); //Agregar el DTO a la lista de la respuesta
         }
         return response; //Se retorna la respuesta
+    }
+
+
+    @Override
+    public UserDTO findById(String id){
+
+        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+        UserDTO userDTO = new UserDTO();
+
+        if (userEntityOptional.isPresent()){
+
+            UserEntity userEntity = userEntityOptional.get();
+
+            userDTO.setId(userEntity.getId());
+            userDTO.setFirstName(userEntity.getFirstName());
+            userDTO.setLastName(userEntity.getLastName());
+            userDTO.setEmail(userEntity.getEmail());
+            userDTO.setCountry(userEntity.getCountry());
+            userDTO.setWebsite(userEntity.getWebsite());
+            userDTO.setUsername(userEntity.getUsername());
+            userDTO.setFollowers(userEntity.getFollowers());
+            userDTO.setFollowing(userEntity.getFollowing());
+
+            return userDTO;
+        }
+        return null;
     }
 
 }
