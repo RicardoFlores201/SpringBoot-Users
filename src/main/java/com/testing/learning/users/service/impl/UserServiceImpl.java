@@ -63,19 +63,16 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDTO> findAllByCountry(String country){
-        List<UserEntity> users = userRepository.findAllByCountryIgnoreCase(country);
-        return UserMapper.toDTOList(users);
+        return UserMapper.toDTOList(userRepository.findAllByCountryIgnoreCase(country));
     }
 
     @Override
     public List<UserDTO> findAllByFollowers(Integer followers){
-        List<UserEntity> users = userRepository.findByFollowersGreaterThanEqual(followers);
-        return UserMapper.toDTOList(users);
+        return UserMapper.toDTOList(userRepository.findByFollowersGreaterThanEqual(followers));
     }
 
     @Override
     public List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country){
-        List<UserEntity> users = userRepository.findByCountryIgnoreCaseAndFollowersGreaterThanEqual(country, followers);
-        return UserMapper.toDTOList(users);
+        return UserMapper.toDTOList(userRepository.findByCountryIgnoreCaseAndFollowersGreaterThanEqual(country, followers));
     }
 }
