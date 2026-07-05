@@ -1,8 +1,10 @@
 package com.testing.learning.mapper;
 
 import com.testing.learning.users.dto.UserDTO;
+import com.testing.learning.users.dto.UserRequestDTO;
 import com.testing.learning.users.entity.UserEntity;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,5 +33,22 @@ public class UserMapper {
         }
 
         return response;
+    }
+
+    public static UserEntity toEntity(UserRequestDTO request, String id) {
+        UserEntity user = new UserEntity();
+
+        user.setId(id);
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setLastConnection(LocalDateTime.now().toString());
+        user.setCountry(request.getCountry());
+        user.setWebsite(request.getWebsite());
+        user.setUsername(request.getUsername());
+        user.setFollowers(request.getFollowers() != null ? request.getFollowers() : 0);
+        user.setFollowing(request.getFollowing() != null ? request.getFollowing() : 0);
+
+        return user;
     }
 }

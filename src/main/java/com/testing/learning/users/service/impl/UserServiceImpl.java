@@ -2,6 +2,7 @@ package com.testing.learning.users.service.impl;
 
 import com.testing.learning.mapper.UserMapper;
 import com.testing.learning.users.dto.UserDTO;
+import com.testing.learning.users.dto.UserRequestDTO;
 import com.testing.learning.users.entity.UserEntity;
 import com.testing.learning.users.repository.UserRepository;
 import com.testing.learning.users.service.UserService;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -75,4 +77,28 @@ public class UserServiceImpl implements UserService {
     public List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country){
         return UserMapper.toDTOList(userRepository.findByCountryIgnoreCaseAndFollowersGreaterThanEqual(country, followers));
     }
+
+    @Override
+    public UserDTO createUser(UserRequestDTO userRequestDTO) {
+        if (userRequestDTO == null) {
+            throw new RuntimeException("El cuerpo de la petición no puede ser null");
+        }
+        String email = userRequestDTO.getEmail();
+        String username = userRequestDTO.getUsername();
+
+        if (userRepository.existsByEmail(email)) {
+            throw new RuntimeException("Ya existe un usuario con el email: " + email);
+        }
+
+        if (userRepository.existsByUsername(username)) {
+            throw new RuntimeException("Ya existe un usuario con el username: " + username);
+        }
+
+        String id = UUID.randomUUID().toString();
+        UserEntity userEntity = UserMapper.toEntity(userRequestDTO, id);
+        UserEntity userSaved = userRepository.save(userEntity);
+        return UserMapper.toDTO(userSaved);
+    }
+
+
 }

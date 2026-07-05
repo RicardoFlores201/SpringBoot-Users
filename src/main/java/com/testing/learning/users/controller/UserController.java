@@ -1,8 +1,10 @@
 package com.testing.learning.users.controller;
 
 import com.testing.learning.users.dto.UserDTO;
+import com.testing.learning.users.dto.UserRequestDTO;
 import com.testing.learning.users.service.UserService;
 import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +34,12 @@ public class UserController {
     @GetMapping("/username/{username}")
     public ResponseEntity<UserDTO> findByUsername(@PathVariable String username){
         return ResponseEntity.ok(userService.findByUsername(username));
+    }
+
+    @PostMapping
+    public ResponseEntity<UserDTO> createUser(@RequestBody UserRequestDTO userRequestDTO){
+        UserDTO userCreated = userService.createUser(userRequestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userCreated);
     }
 
 }

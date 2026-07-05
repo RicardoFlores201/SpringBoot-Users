@@ -1,6 +1,7 @@
 package com.testing.learning.users.service;
 
 import com.testing.learning.users.dto.UserDTO;
+import com.testing.learning.users.dto.UserRequestDTO;
 
 import java.util.List;
 
@@ -21,4 +22,6 @@ public interface UserService {
     List<UserDTO> findAllByFollowers(Integer followers);
 
     List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country);
+
+    UserDTO createUser(UserRequestDTO userRequestDTO);
 }
