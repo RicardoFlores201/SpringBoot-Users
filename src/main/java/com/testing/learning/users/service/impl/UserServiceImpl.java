@@ -1,5 +1,7 @@
 package com.testing.learning.users.service.impl;
 
+import com.testing.learning.exception.BadRequestException;
+import com.testing.learning.exception.DuplicateResourceException;
 import com.testing.learning.mapper.UserMapper;
 import com.testing.learning.users.dto.UserDTO;
 import com.testing.learning.users.dto.UserRequestDTO;
@@ -81,17 +83,17 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO createUser(UserRequestDTO userRequestDTO) {
         if (userRequestDTO == null) {
-            throw new RuntimeException("El cuerpo de la petición no puede ser null");
+            throw new BadRequestException("El cuerpo de la petición no puede ser null");
         }
         String email = userRequestDTO.getEmail();
         String username = userRequestDTO.getUsername();
 
         if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("Ya existe un usuario con el email: " + email);
+            throw new DuplicateResourceException("Ya existe un usuario con el email: " + email);
         }
 
         if (userRepository.existsByUsername(username)) {
-            throw new RuntimeException("Ya existe un usuario con el username: " + username);
+            throw new DuplicateResourceException("Ya existe un usuario con el username: " + username);
         }
 
         String id = UUID.randomUUID().toString();
