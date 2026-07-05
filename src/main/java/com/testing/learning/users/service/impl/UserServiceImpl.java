@@ -36,14 +36,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDTO> findAll(){
-        List<UserEntity> users = userRepository.findAll();
-        return UserMapper.toDTOList(users);
+        return UserMapper.toDTOList(userRepository.findAll());
     }
 
     @Override
     public UserDTO findById(String id){
         Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-        UserDTO userDTO = new UserDTO();
 
         if (userEntityOptional.isPresent()){
             UserEntity userEntity = userEntityOptional.get();

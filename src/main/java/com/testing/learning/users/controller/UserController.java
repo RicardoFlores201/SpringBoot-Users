@@ -21,14 +21,12 @@ public class UserController {
 
     @GetMapping
     public ResponseEntity<List<UserDTO>> findAll(@RequestParam(required = false) String country, @RequestParam(required = false) Integer followers) {
-        List<UserDTO> users = userService.findAll(country, followers);
-        return ResponseEntity.ok(users);
+        return ResponseEntity.ok(userService.findAll(country, followers));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDTO> findById(@PathVariable(required = true) @Size(min=36, max=36) String id){
-        UserDTO userDTO = userService.findById(id);
-        return ResponseEntity.ok(userDTO);
+        return ResponseEntity.ok(userService.findById(id));
     }
 
     @GetMapping("/username/{username}")
