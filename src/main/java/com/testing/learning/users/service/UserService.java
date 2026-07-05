@@ -24,4 +24,6 @@ public interface UserService {
     List<UserDTO> findAllByFollowersAndCountry(Integer followers, String country);
 
     UserDTO createUser(UserRequestDTO userRequestDTO);
+
+    UserDTO updateUser(UserRequestDTO userRequestDTO, String id);
 }

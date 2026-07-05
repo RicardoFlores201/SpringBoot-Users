@@ -106,5 +106,20 @@ public class UserServiceImpl implements UserService {
         return UserMapper.toDTO(userSaved);
     }
 
+    @Override
+    public UserDTO updateUser(UserRequestDTO userRequestDTO, String id){
+        if (id == null || id.isBlank()) {
+            throw new BadRequestException("El id es obligatorio");
+        }
+        if (userRequestDTO == null) {
+            throw new BadRequestException("El cuerpo de la petición no puede ser null");
+        }
 
+        UserEntity existingUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("El usuario con id " + id + " no existe"));
+
+        UserMapper.updateEntityFromRequest(existingUser, userRequestDTO);
+        UserEntity userSaved = userRepository.save(existingUser);
+        return UserMapper.toDTO(userSaved);
+    }
 }

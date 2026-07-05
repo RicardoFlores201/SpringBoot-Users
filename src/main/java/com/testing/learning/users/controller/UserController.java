@@ -42,4 +42,10 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(userCreated);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<UserDTO> updateUser(@RequestBody UserRequestDTO userRequestDTO, @PathVariable String id){
+        UserDTO userUpdated = userService.updateUser(userRequestDTO, id);
+        return ResponseEntity.ok(userUpdated);
+    }
+
 }

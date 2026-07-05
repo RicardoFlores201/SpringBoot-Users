@@ -51,4 +51,15 @@ public class UserMapper {
 
         return user;
     }
+
+    public static void updateEntityFromRequest(UserEntity user, UserRequestDTO request) {
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setCountry(request.getCountry());
+        user.setWebsite(request.getWebsite());
+        user.setUsername(request.getUsername());
+        user.setFollowers(request.getFollowers() != null ? request.getFollowers() : 0);
+        user.setFollowing(request.getFollowing() != null ? request.getFollowing() : 0);
+    }
 }
