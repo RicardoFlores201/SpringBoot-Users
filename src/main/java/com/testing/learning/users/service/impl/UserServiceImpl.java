@@ -2,6 +2,7 @@ package com.testing.learning.users.service.impl;
 
 import com.testing.learning.exception.BadRequestException;
 import com.testing.learning.exception.DuplicateResourceException;
+import com.testing.learning.exception.ResourceNotFoundException;
 import com.testing.learning.mapper.UserMapper;
 import com.testing.learning.users.dto.UserDTO;
 import com.testing.learning.users.dto.UserRequestDTO;
@@ -26,6 +27,10 @@ public class UserServiceImpl implements UserService {
         boolean hasCountry = country != null && !country.isBlank();
         boolean hasFollowers = followers != null;
 
+        if (hasFollowers && followers < 0) {
+            throw new BadRequestException("El parámetro followers no puede ser negativo");
+        }
+
         if (hasCountry && hasFollowers) {
             return findAllByFollowersAndCountry(followers, country);
         }
@@ -45,13 +50,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDTO findById(String id){
-        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+        UserEntity userEntity = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No existe un usuario con el id: " + id
+                ));
 
-        if (userEntityOptional.isPresent()){
-            UserEntity userEntity = userEntityOptional.get();
-            return UserMapper.toDTO(userEntity);
-        }
-        return null;
+        return UserMapper.toDTO(userEntity);
     }
 
     @Override
