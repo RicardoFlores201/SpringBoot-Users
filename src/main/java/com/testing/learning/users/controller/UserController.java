@@ -50,4 +50,10 @@ public class UserController {
         return ResponseEntity.ok(userUpdated);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable String id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }

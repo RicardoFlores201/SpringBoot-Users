@@ -122,4 +122,16 @@ public class UserServiceImpl implements UserService {
         UserEntity userSaved = userRepository.save(existingUser);
         return UserMapper.toDTO(userSaved);
     }
+
+    @Override
+    public void deleteUser(String id) {
+        if (id == null || id.isBlank()) {
+            throw new BadRequestException("El id es obligatorio");
+        }
+
+        UserEntity userEntity = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("El usuario con id " + id + " no existe"));
+
+        userRepository.delete(userEntity);
+    }
 }

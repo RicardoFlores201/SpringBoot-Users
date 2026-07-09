@@ -26,4 +26,6 @@ public interface UserService {
     UserDTO createUser(UserRequestDTO userRequestDTO);
 
     UserDTO updateUser(UserRequestDTO userRequestDTO, String id);
+
+    void deleteUser(String id);
 }
