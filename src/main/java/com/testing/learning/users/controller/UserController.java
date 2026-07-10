@@ -1,9 +1,14 @@
 package com.testing.learning.users.controller;
 
+import com.testing.learning.users.dto.ErrorResponseDTO;
 import com.testing.learning.users.dto.UserDTO;
 import com.testing.learning.users.dto.UserRequestDTO;
 import com.testing.learning.users.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
@@ -34,6 +39,23 @@ public class UserController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar usuario por Id", description = "Obtiene un usuario específico usando identificador UUID.")
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Usuario encontrado",
+                    content = @Content(schema = @Schema(implementation = UserDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Solicitud inválida",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Usuario no encontrado",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))
+            )
+    })
     public ResponseEntity<UserDTO> findById(@PathVariable @Size(min=36, max=36) String id){
         return ResponseEntity.ok(userService.findById(id));
     }
